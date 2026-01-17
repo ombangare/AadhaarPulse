@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-color: #020617;
+  --panel-bg: rgba(13, 22, 45, 0.6);
+  --primary-neon: #00f0ff;
+  --secondary-neon: #0088ff;
+  --alert-red: #ff3333;
+  --text-dim: #94a3b8;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: white;
+  font-family: 'Rajdhani', sans-serif; /* Tech/Sci-fi font */
+  overflow-x: hidden;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Common Panel Styling */
+.hud-panel {
+  background: var(--panel-bg);
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.05);
+  backdrop-filter: blur(5px);
+  padding: 15px;
+  position: relative;
+  border-radius: 4px;
+}
+
+/* Corner Accents for that "HUD" look */
+.hud-panel::before, .hud-panel::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--primary-neon);
+  transition: all 0.3s ease;
+}
+
+.hud-panel::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.hud-panel::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.neon-text {
+  color: var(--primary-neon);
+  text-shadow: 0 0 5px var(--primary-neon);
+  letter-spacing: 1px;
+}
+
+/* Auth Page specific */
+.auth-container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.auth-box {
+  width: 400px;
+  padding: 40px;
+  border: 1px solid var(--primary-neon);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+  background: rgba(2, 6, 23, 0.9);
+}
+
+.input-group input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid #334155;
+  color: white;
+  padding: 10px;
+  margin-bottom: 15px;
+  font-family: 'Rajdhani';
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--primary-neon);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.btn-neon {
+  width: 100%;
+  background: transparent;
+  border: 1px solid var(--primary-neon);
+  color: var(--primary-neon);
+  padding: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: 0.3s;
+  font-family: 'Rajdhani';
+}
+
+.btn-neon:hover {
+  background: var(--primary-neon);
+  color: black;
+  box-shadow: 0 0 20px var(--primary-neon);
+}
